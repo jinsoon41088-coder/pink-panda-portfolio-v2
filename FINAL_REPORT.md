@@ -531,3 +531,127 @@ GitHub API를 활용하여 실제 프로젝트 정보를 불러오고,
 
 작성자: 배진순 (Pink Panda)
 작성일: 2026년 12월 15일
+
+---
+
+## 🐼 104단계 보너스 기능 최종 오류 해결 보고서
+
+### 1. 오류 발생 현황
+
+GitHub Pages에 접속했을 때 로컬 개발 환경과 달리
+다크 모드 전환 버튼, GitHub 저장소 목록 및
+언어별 필터 버튼이 정상적으로 표시되지 않았다.
+
+JavaScript Console에서 다음 오류를 확인하였다.
+
+Cannot set properties of null (setting 'textContent')
+
+### 2. 오류 원인 분석
+
+로컬 HTML 파일에는 theme-icon 요소가 존재했으나
+GitHub Pages 배포 대상인 main 브랜치에는
+해당 요소가 포함되어 있지 않았다.
+
+보너스 기능이 feature/language-filter 브랜치에
+저장되어 있었으며 main 브랜치에 병합되지 않은 것이
+배포 버전 불일치의 원인이었다.
+
+### 3. 오류 해결 방법
+
+다음 Git 명령어를 활용하여 문제를 해결하였다.
+
+- git fetch origin
+- git branch -avv
+- git switch main
+- git merge --ff-only feature/language-filter
+- git push origin main
+- git status
+- git log -1 --oneline
+
+Fast-forward 병합을 통해 기존 커밋 기록과
+프로젝트 파일을 유지하면서 최신 기능을
+main 브랜치에 반영하였다.
+
+### 4. GitHub Pages 재배포 결과
+
+| 항목 | 결과 |
+|---|---|
+| 배포 번호 | #6 |
+| 배포 브랜치 | main |
+| 기능 구현 커밋 | de0b06b |
+| 배포 상태 | Success |
+| 전체 배포 소요 시간 | 39초 |
+| build | 성공 (22초) |
+| report-build-status | 성공 (5초) |
+| deploy | 성공 (9초) |
+| 배포 결과물 | 1.88 MB |
+| 누적 배포 성공 | 6회 |
+| 배포 경고 | Node.js 20 지원 중단 관련 1개 |
+
+Node.js 관련 경고가 있었으나 배포 작업은
+정상적으로 완료되었다.
+
+### 5. 실제 공개 웹사이트 최종 검증
+
+- GitHub API 연결: 정상
+- 저장소 6개 표시: 정상
+- 언어별 필터링: 정상
+- 프로젝트 개수 표시: 정상
+- 전체 목록 복원: 정상
+- 프로젝트 카드 링크 6개: 정상
+- 다크 모드 전환: 정상
+- 다크 모드 설정 유지: 정상
+- 모바일 반응형 디자인: 정상
+- 햄버거 메뉴: 정상
+- 판다 파비콘: 정상
+- Console 빨간색 오류: 0개
+- 최종 확인 체크리스트: 17/17 완료
+
+### 6. 최종 스크린샷 목록
+
+| 파일명 | 설명 |
+|---|---|
+| desktop.png | 데스크톱 화면 |
+| mobile.png | 모바일 화면 |
+| dark-mode.png | 다크 모드 화면 |
+| projects-all.png | 전체 저장소 목록 |
+| filter-python.png | Python 필터링 |
+| filter-html.png | HTML 필터링 |
+| filter-dark.png | 다크 모드 필터링 |
+| filter-mobile.png | 모바일 필터링 |
+
+총 8개의 스크린샷을 준비하였다.
+
+### 7. 학습 성과 및 소감
+
+이번 실습을 통해 HTML, CSS, JavaScript를 활용한
+반응형 웹사이트 제작뿐만 아니라 GitHub API 연동,
+배열 필터링, 상태 관리 및 화면 렌더링을 학습하였다.
+
+또한 실제 배포 과정에서 발생한 오류를 분석하면서
+Git 브랜치 관리, Fast-forward 병합, GitHub Pages
+재배포 및 개발자 도구 활용 방법을 익혔다.
+
+오류가 발생하더라도 포기하지 않고 원인을 찾아
+해결하는 개발 과정의 중요성을 배울 수 있었다.
+
+### 8. 최종 완료 현황
+
+- 필수 미션 구현: 완료
+- 보너스 언어별 필터링 기능: 완료
+- Git 브랜치 병합: 완료
+- GitHub Pages 기능 배포: 완료
+- 공개 웹사이트 기능 검증: 완료
+- 최종 문서 갱신 및 업로드: 완료
+- 최종 문서 GitHub 업로드 확인 예정
+
+### 9. 프로젝트 주소
+
+GitHub 저장소:
+https://github.com/jinsoon41088-coder/pink-panda-portfolio-v2
+
+공개 웹사이트:
+https://jinsoon41088-coder.github.io/pink-panda-portfolio-v2/
+
+작성자: 배진순 (Pink Panda)
+작성일: 2026년 12월 15일
