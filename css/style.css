@@ -47,7 +47,8 @@
 }
 
 /* 2. 다크 모드 색상 변수 */
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], .dark-mode),
+:root.dark-mode {
     --primary-color: #f472b6;
     --secondary-color: #f9a8d4;
     --light-pink: #4a1935;
@@ -377,7 +378,7 @@ main section {
 }
 
 /* 다크 모드 Hero 배경 */
-:root[data-theme="dark"] .hero {
+:root:is([data-theme="dark"], .dark-mode) .hero {
     background: linear-gradient(
         135deg,
         #18121a,
@@ -835,7 +836,7 @@ main section {
 }
 
 /* 다크 모드 프로젝트 아이콘 */
-:root[data-theme="dark"] .project-icon {
+:root:is([data-theme="dark"], .dark-mode) .project-icon {
     background: linear-gradient(
         135deg,
         #2b1c29,
@@ -1163,7 +1164,7 @@ main section {
 }
 
 /* 다크 모드 오류 문구 */
-:root[data-theme="dark"] .error-message {
+:root:is([data-theme="dark"], .dark-mode) .error-message {
     color: #fca5a5;
 }
 
@@ -1303,7 +1304,7 @@ main section {
 }
 
 /* 다크 모드 Footer */
-:root[data-theme="dark"] .footer {
+:root:is([data-theme="dark"], .dark-mode) .footer {
     background-color: #2b1c29;
 }
 
@@ -2599,7 +2600,7 @@ html[data-theme="dark"] #github-status[data-state="empty"] {
 }
 
 /* 다크 모드 스크롤 배경색 */
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], .dark-mode) {
     --header-scroll-bg: rgba(43, 28, 41, 0.95);
 }
 
@@ -2623,7 +2624,7 @@ html[data-theme="dark"] #github-status[data-state="empty"] {
 }
 
 /* 다크 모드 색상 */
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], .dark-mode) {
     --filter-bg: #3b2435;
     --filter-text: #fce7f3;
     --filter-border: #9d4b78;

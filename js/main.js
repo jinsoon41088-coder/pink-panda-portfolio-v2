@@ -113,8 +113,9 @@ const THEME_KEY = "pink-panda-theme";
 
 // 테마 상태 변경 함수
 const applyTheme = (theme) => {
-
-    const isDark = theme === "dark";
+const isDark = theme === "dark";
+    // 다크 모드 상태에 따라 CSS 클래스 추가 및 제거
+rootElement.classList.toggle("dark-mode", isDark);
 
     rootElement.setAttribute(
         "data-theme",
