@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Panda Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+   
+    <!-- Header 상단 이동 메뉴 -->
+    <header id="site-header">
+
+        <div class="logo">Pink Panda</div>
+
+    <!-- 라이트 모드 및 다크 모드 전환 버튼 -->
+    <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="다크 모드"
+        aria-pressed="false"
+        title="라이트 모드 및 다크 모드 전환"
+        hidden
+    >
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+
+
+        <!-- 모바일 햄버거 메뉴 버튼 -->
+        <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-label="메뉴 열기"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            hidden
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- 상단 이동 메뉴 -->
+        <nav id="main-nav" aria-label="주 메뉴">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <main>
+        <!-- Hero 첫 화면 -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-icon" aria-hidden="true">🐼</div>
+
+                <p class="hero-subtitle">
+                    WELCOME TO MY PORTFOLIO
+                </p>
+
+                <h1>안녕하세요! 배진순입니다.</h1>
+
+                <p class="hero-description">
+                    새로운 기술을 배우고 성장하는<br>
+                    Pink Panda 개발자입니다.
+                </p>
+
+                <a href="#projects" class="hero-button">
+                    프로젝트 보기
+                </a>
+            </div>
+        </section>
+
+        <!-- About 자기소개 영역 -->
+        <section id="about" class="about">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">저를 소개합니다</p>
+
+            <div class="about-content">
+                <div class="about-profile">
+
+    <img
+        src="images/profile.svg"
+        alt="핑크색 하트와 리본을 장식한 판다 프로필 캐릭터"
+        class="profile-image"
+        width="300"
+        height="300"
+        loading="lazy"
+    >
+
+    <p>Pink Panda</p>
+
+</div>
+
+
+                <div class="about-text">
+                    <h3>안녕하세요, 배진순입니다!</h3>
+
+                    <p>
+                        저는 새로운 기술을 배우고 도전하는 것을
+                        좋아합니다.
+                    </p>
+
+                    <p>
+                        Python, HTML, CSS, JavaScript를 공부하며
+                        다양한 프로젝트를 만들고 있습니다.
+                    </p>
+
+                    <p>
+                        어려운 문제도 포기하지 않고 해결하며,
+                        꾸준히 성장하는 개발자가 되고 싶습니다.
+                    </p>
+
+                    <ul class="about-info">
+                        <li>
+                            <strong>이름:</strong> 배진순
+                        </li>
+                        <li>
+                            <strong>관심 분야:</strong> AI 및 웹 개발
+                        </li>
+                        <li>
+                            <strong>학습 기술:</strong>
+                            Python, HTML, CSS, JavaScript
+                        </li>
+                        <li>
+                            <strong>목표:</strong>
+                            꾸준히 성장하는 개발자
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills 보유 기술 영역 -->
+        <section id="skills" class="skills">
+            <h2 class="section-title">My Skills</h2>
+
+            <p class="section-subtitle">
+                제가 배우고 활용하는 기술입니다.
+            </p>
+
+            <div class="skills-grid">
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">🐍</div>
+                    <h3>Python</h3>
+                    <p>
+                        파이썬 기본 문법, 조건문, 반복문,
+                        함수 및 프로그램 제작을 공부하고 있습니다.
+                    </p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">🌐</div>
+                    <h3>HTML</h3>
+                    <p>
+                        웹페이지의 기본 구조와
+                        시맨틱 태그를 공부하고 있습니다.
+                    </p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">🎨</div>
+                    <h3>CSS</h3>
+                    <p>
+                        웹페이지 디자인, 색상, 레이아웃,
+                        반응형 디자인을 공부하고 있습니다.
+                    </p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>
+                        웹페이지의 동작과 이벤트 처리,
+                        사용자 인터랙션을 공부하고 있습니다.
+                    </p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">📂</div>
+                    <h3>Git &amp; GitHub</h3>
+                    <p>
+                        소스 코드 버전 관리와 저장소 관리,
+                        프로젝트 배포를 공부하고 있습니다.
+                    </p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon" aria-hidden="true">🐳</div>
+                    <h3>Docker</h3>
+                    <p>
+                        컨테이너, 이미지, 포트 매핑,
+                        개발 환경 구성을 공부하고 있습니다.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Projects 프로젝트 소개 영역 -->
+        <section id="projects" class="projects">
+            <h2 class="section-title">My Projects</h2>
+
+            <p class="section-subtitle">
+                배움과 도전을 통해 만든 프로젝트입니다.
+            </p>
+
+            <div class="projects-grid">
+
+                <!-- 프로젝트 1 -->
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🐍</div>
+                    <div class="project-content">
+                        <h3>파이썬 퀴즈 프로그램</h3>
+                        <p>
+                            파이썬을 활용하여 퀴즈, 점수 계산,
+                            최고 점수 및 학습 기록 저장 기능을
+                            구현한 프로젝트입니다.
+                        </p>
+                        <ul class="project-tags">
+                            <li>Python</li>
+                            <li>JSON</li>
+                            <li>Git</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 2 -->
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🐳</div>
+                    <div class="project-content">
+                        <h3>개발자 작업실</h3>
+                        <p>
+                            WSL2, Ubuntu, Docker, Git을 활용하여
+                            개발 환경을 구축하고 컨테이너와
+                            포트 매핑을 실습한 프로젝트입니다.
+                        </p>
+                        <ul class="project-tags">
+                            <li>WSL2</li>
+                            <li>Docker</li>
+                            <li>Git</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 3 -->
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🧠</div>
+                    <div class="project-content">
+                        <h3>Mini NPU</h3>
+                        <p>
+                            파이썬으로 작은 인공지능 계산기를 만들고
+                            MAC 연산과 패턴 분류의 원리를
+                            실습한 프로젝트입니다.
+                        </p>
+                        <ul class="project-tags">
+                            <li>Python</li>
+                            <li>AI</li>
+                            <li>JSON</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 4 -->
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🌐</div>
+                    <div class="project-content">
+                        <h3>Pink Panda Portfolio</h3>
+                        <p>
+                            HTML, CSS, JavaScript를 활용하여
+                            자기소개와 학습 결과물을 소개하는
+                            반응형 웹사이트를 제작하고 있습니다.
+                        </p>
+                        <ul class="project-tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 5 -->
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">📚</div>
+                    <div class="project-content">
+                        <h3>Pink Panda Study</h3>
+                        <p>
+                            React와 Supabase를 활용하여
+                            학습 목록, 학습 상태, 진행률을
+                            관리하는 웹앱을 실습했습니다.
+                        </p>
+                        <ul class="project-tags">
+                            <li>React</li>
+                            <li>Supabase</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 6 -->
+                <article class="project-card">
+                    <div class="project-icon" aria-hidden="true">🤖</div>
+                    <div class="project-content">
+                        <h3>Pink Panda AI</h3>
+                        <p>
+                            파이썬과 AI API를 활용하여
+                            사용자와 대화하는 인공지능
+                            프로그램을 제작하는 실습입니다.
+                        </p>
+                        <ul class="project-tags">
+                            <li>Python</li>
+                            <li>API</li>
+                            <li>AI</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- GitHub API 연동 영역 -->
+            <div class="github-section">
+                <h3>GitHub Repositories</h3>
+
+                <p>
+                    GitHub에 등록한 프로젝트를 소개합니다.
+                </p>
+
+                <div id="github-status"
+                     role="status"
+                     aria-live="polite">
+                    GitHub 저장소 연동 예정입니다.
+                </div>
+
+                <div id="github-repos"
+                     class="github-grid">
+                </div>
+
+                <button type="button"
+                        id="github-retry"
+                        hidden>
+                    다시 시도
+                </button>
+            </div>
+
+        </section>
+   
+        <!-- Contact 연락처 영역 -->
+        <section id="contact" class="contact">
+            <h2 class="section-title">Contact Me</h2>
+
+            <p class="section-subtitle">
+                저에게 메시지를 남겨 주세요.
+            </p>
+
+            <form id="contact-form"
+                  class="contact-form"
+                  aria-describedby="contact-notice">
+
+                <div class="form-group">
+                    <label for="name">이름</label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="이름을 입력해 주세요."
+                           autocomplete="name"
+                           required>
+
+                    <p id="name-error"
+                       class="error-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">이메일</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="example@email.com"
+                           autocomplete="email"
+                           required>
+
+                    <p id="email-error"
+                       class="error-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">메시지</label>
+
+                    <textarea id="message"
+                              name="message"
+                              rows="5"
+                              placeholder="메시지를 입력해 주세요."
+                              required></textarea>
+
+                    <p id="message-error"
+                       class="error-message"></p>
+                </div>
+
+                <button type="submit"
+                        id="submit-button"
+                        class="submit-button"
+                        disabled>
+                    메시지 보내기
+                </button>
+
+                <p id="contact-notice">
+                    학습용 입력 양식입니다.
+                    실제 메시지는 전송되지 않습니다.
+                </p>
+
+                <p id="form-status"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer 하단 영역 -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <h2>🐼 Pink Panda</h2>
+
+            <p>
+                배움과 도전으로 성장하는 개발자
+            </p>
+
+            <p class="copyright">
+                &copy; 2026 Pink Panda Portfolio.
+                All rights reserved.
+            </p>
+
+            <a href="#home" class="footer-link">
+                맨 위로 이동
+            </a>
+
+        </div>
+    </footer>
+
+    <!-- 화면 맨 위로 이동 버튼 -->
+    <button type="button"
+            id="scroll-top"
+            class="scroll-top"
+            aria-label="화면 맨 위로 이동"
+            hidden>
+        ↑
+    </button>
+
+</body>
+</html>

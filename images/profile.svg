@@ -1,0 +1,99 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="300"
+     height="300"
+     viewBox="0 0 300 300">
+
+    <title>Pink Panda</title>
+    <desc>핑크색 하트와 리본을 장식한 판다 캐릭터</desc>
+
+    <defs>
+        <linearGradient id="pinkbg"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff5f9"/>
+            <stop offset="100%" stop-color="#f9a8d4"/>
+        </linearGradient>
+    </defs>
+
+    <!-- 핑크색 배경 -->
+    <circle cx="150" cy="150" r="146"
+            fill="url(#pinkbg)"
+            stroke="#ec4899"
+            stroke-width="4"/>
+
+    <!-- 판다 귀 -->
+    <circle cx="80" cy="78" r="40" fill="#292929"/>
+    <circle cx="220" cy="78" r="40" fill="#292929"/>
+
+    <circle cx="80" cy="78" r="21" fill="#f9a8d4"/>
+    <circle cx="220" cy="78" r="21" fill="#f9a8d4"/>
+
+    <!-- 판다 얼굴 -->
+    <ellipse cx="150" cy="165"
+             rx="108" ry="96"
+             fill="#ffffff"
+             stroke="#292929"
+             stroke-width="3"/>
+
+    <!-- 검은색 눈 주변 -->
+    <ellipse cx="99" cy="148"
+             rx="31" ry="39"
+             fill="#292929"
+             transform="rotate(25 99 148)"/>
+
+    <ellipse cx="201" cy="148"
+             rx="31" ry="39"
+             fill="#292929"
+             transform="rotate(-25 201 148)"/>
+
+    <!-- 눈 -->
+    <circle cx="105" cy="143" r="13" fill="#ffffff"/>
+    <circle cx="195" cy="143" r="13" fill="#ffffff"/>
+
+    <circle cx="108" cy="145" r="6" fill="#292929"/>
+    <circle cx="192" cy="145" r="6" fill="#292929"/>
+
+    <!-- 코 -->
+    <ellipse cx="150" cy="180"
+             rx="14" ry="10"
+             fill="#292929"/>
+
+    <!-- 웃는 입 -->
+    <path d="M150 190 Q150 208 132 200
+             M150 190 Q150 208 168 200"
+          fill="none"
+          stroke="#292929"
+          stroke-width="4"
+          stroke-linecap="round"/>
+
+    <!-- 분홍색 볼 -->
+    <ellipse cx="76" cy="190"
+             rx="17" ry="9"
+             fill="#f9a8d4"/>
+
+    <ellipse cx="224" cy="190"
+             rx="17" ry="9"
+             fill="#f9a8d4"/>
+
+    <!-- 핑크색 하트 -->
+    <path d="M231 37
+             C211 14 191 44 231 71
+             C271 44 251 14 231 37Z"
+          fill="#ec4899"
+          stroke="#ffffff"
+          stroke-width="3"/>
+
+    <!-- 핑크색 리본 -->
+    <path d="M130 228 L108 216
+             Q98 235 108 252 L130 240
+             M170 228 L192 216
+             Q202 235 192 252 L170 240"
+          fill="#ec4899"/>
+
+    <rect x="132" y="224"
+          width="36" height="23"
+          rx="8"
+          fill="#db2777"/>
+
+</svg>

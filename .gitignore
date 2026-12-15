@@ -1,0 +1,35 @@
+
+# ========================================
+# Pink Panda Portfolio Git Ignore
+# ========================================
+
+# 환경 변수 및 보안 파일
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# VS Code 개인 설정
+.vscode/
+
+# Windows 시스템 파일
+Thumbs.db
+Desktop.ini
+
+# macOS 시스템 파일
+.DS_Store
+
+# 임시 파일 및 로그
+*.log
+*.tmp
+*.bak
+
+# Python 개발 환경
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node.js 개발 환경
+node_modules/
