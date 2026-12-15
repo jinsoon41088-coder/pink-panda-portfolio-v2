@@ -27,6 +27,23 @@
     --max-width: 1200px;
 
     color-scheme: light;
+
+    /* 폰트 변수 */
+    --font-family: "Noto Sans KR", Arial, sans-serif;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+
+    /* 공통 간격 변수 */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
 }
 
 /* 2. 다크 모드 색상 변수 */
@@ -68,7 +85,8 @@ html {
 
 /* 5. 웹페이지 기본 디자인 */
 body {
-    font-family: "Malgun Gothic", Arial, sans-serif;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
     background-color: var(--background-color);
     color: var(--text-color);
     line-height: 1.7;
@@ -181,7 +199,7 @@ header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: var(--space-me);
 
     padding: 16px 20px;
 
@@ -715,9 +733,8 @@ main section {
 /* 프로젝트 카드 전체 배치 */
 .projects-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-lg);
     max-width: var(--max-width);
     margin: 0 auto;
 }
@@ -880,7 +897,7 @@ main section {
 /* GitHub 저장소 전체 배치 */
 .github-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 20px;
 }
 
@@ -1533,7 +1550,7 @@ main section {
 }
 
 /* 메뉴 열기 */
-.js-enabled #main-nav.is-open {
+.js-enabled #main-nav.main-nav.active {
     display: block;
 }
 
@@ -2542,4 +2559,52 @@ html[data-theme="dark"] #github-status[data-state="empty"] {
 
     }
 
+}
+
+/* ========================================
+   필수 미션 보완 1. Footer 소셜 링크
+======================================== */
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.footer-social .footer-link {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.footer-social .footer-link:hover {
+    background-color: #be185d;
+    color: #ffffff;
+}
+
+/* ========================================
+   필수 미션 보완 6. 스크롤 헤더 배경색
+======================================== */
+
+/* 라이트 모드 스크롤 배경색 */
+:root {
+    --header-scroll-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* 다크 모드 스크롤 배경색 */
+:root[data-theme="dark"] {
+    --header-scroll-bg: rgba(43, 28, 41, 0.95);
+}
+
+/* 60px 이상 스크롤 시 헤더 디자인 변경 */
+#site-header.scrolled {
+    background-color: var(--header-scroll-bg);
+    box-shadow: var(--shadow);
 }

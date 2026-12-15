@@ -27,7 +27,7 @@ const desktopMedia = window.matchMedia("(min-width: 768px)");
 // 메뉴 상태 변경 함수
 const setMenuOpen = (isOpen) => {
 
-    mainNav.classList.toggle("is-open", isOpen);
+    mainNav.classList.toggle("active", isOpen);
 
     menuToggle.setAttribute(
         "aria-expanded",
@@ -757,6 +757,7 @@ console.log("🐼 테마 전환 기능 연결 성공!");
        저장소 카드 생성
     ==================================== */
 
+    
     const createRepoCard = (repo) => {
 
         // 구조 분해 할당
@@ -769,69 +770,43 @@ console.log("🐼 테마 전환 기능 연결 성공!");
             html_url
         } = repo;
 
-
         // 카드 생성
         const card = document.createElement("article");
-
         card.className = "github-card";
 
+        // 안전한 HTML 템플릿 리터럴
+        card.innerHTML = `
+            <h4>📂 ${escapePortfolioHTML(name)}</h4>
 
-        // 저장소 제목
-        const title = document.createElement("h4");
+            <p class="github-description">
+                ${escapePortfolioHTML(
+                    description || "등록된 설명이 없습니다."
+                )}
+            </p>
 
-        title.textContent = `📂 ${name}`;
+            <div class="github-meta">
+                <span class="github-language">
+                    ${escapePortfolioHTML(
+                        language || "언어 미지정"
+                    )}
+                </span>
 
+                <span>
+                    ⭐ ${escapePortfolioHTML(stargazers_count ?? 0)}
+                </span>
 
-        // 저장소 설명
-        const desc = document.createElement("p");
-
-        desc.className = "github-description";
-
-        desc.textContent =
-            description || "등록된 설명이 없습니다.";
-
-
-        // 저장소 추가 정보
-        const meta = document.createElement("div");
-
-        meta.className = "github-meta";
-
-
-        // 프로그래밍 언어
-        const lang = document.createElement("span");
-
-        lang.className = "github-language";
-
-        lang.textContent =
-            language || "언어 미지정";
-
-
-        // 별 개수
-        const stars = document.createElement("span");
-
-        stars.textContent =
-            `⭐ ${stargazers_count ?? 0}`;
-
-
-        // Fork 개수
-        const forks = document.createElement("span");
-
-        forks.textContent =
-            `🍴 ${forks_count ?? 0}`;
-
-
-        meta.append(lang, stars, forks);
-
+                <span>
+                    🍴 ${escapePortfolioHTML(forks_count ?? 0)}
+                </span>
+            </div>
+        `;
 
         // 저장소 이동 링크
         const link = document.createElement("a");
 
         link.className = "github-link";
-
         link.textContent = "저장소 보기 ↗";
-
         link.target = "_blank";
-
         link.rel = "noopener noreferrer";
 
         link.setAttribute(
@@ -839,43 +814,30 @@ console.log("🐼 테마 전환 기능 연결 성공!");
             `${name} GitHub 저장소 보기`
         );
 
-
-        // GitHub 주소만 연결
+        // 안전한 GitHub 주소만 연결
         try {
-
             const url = new URL(html_url);
 
             if (
                 url.protocol === "https:" &&
                 url.hostname === "github.com"
             ) {
-
                 link.href = url.href;
-
             } else {
-
                 link.hidden = true;
-
             }
 
         } catch {
-
             link.hidden = true;
-
         }
 
-
-        // 카드에 요소 추가
-        card.append(
-            title,
-            desc,
-            meta,
-            link
-        );
+        // 카드에 링크 추가
+        card.appendChild(link);
 
         return card;
 
     };
+
 
 
     /* ====================================
@@ -1207,3 +1169,17 @@ console.log("🐼 테마 전환 기능 연결 성공!");
     );
 
 })();
+
+// ========================================
+// 필수 미션 보완 5. 안전한 HTML 렌더링
+// ========================================
+
+// HTML 특수문자를 안전한 문자로 변환
+function escapePortfolioHTML(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
