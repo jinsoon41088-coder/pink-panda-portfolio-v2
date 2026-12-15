@@ -844,6 +844,22 @@ console.log("🐼 테마 전환 기능 연결 성공!");
        현재 상태에 따른 화면 표시
     ==================================== */
 
+// ========================================
+// 보너스: GitHub 언어별 필터 상태
+// ========================================
+
+const githubFilters =
+    document.querySelector("#github-filters");
+
+const githubFilterCount =
+    document.querySelector("#github-filter-count");
+
+let selectedLanguage = "전체";
+
+const getRepoLanguage = (repo) =>
+    repo.language || "언어 미지정";
+
+
     const renderGithub = () => {
 
         const {
@@ -896,22 +912,124 @@ console.log("🐼 테마 전환 기능 연결 성공!");
 
 
         // 성공 상태
-        if (status === "success") {
+       
+    // 성공 상태 + 언어별 필터링
+    if (status === "success") {
 
-            githubStatus.textContent =
-                `🐼 저장소 ${repos.length}개를 불러왔습니다.`;
+        // 전체 저장소 개수 표시
+        githubStatus.textContent =
+            `🐼 저장소 ${repos.length}개를 불러왔습니다.`;
 
-            const cards = repos.map(
-                (repo) => createRepoCard(repo)
+        // 저장소 언어 목록 생성 및 중복 제거
+        const languages = [
+            "전체",
+            ...new Set(
+                repos.map((repo) =>
+                    getRepoLanguage(repo)
+                )
+            )
+        ];
+
+        // 선택한 언어가 목록에 없으면 초기화
+        if (!languages.includes(selectedLanguage)) {
+            selectedLanguage = "전체";
+        }
+
+        // 필터 버튼 영역 초기화
+        githubFilters.textContent = "";
+
+        // 언어별 필터 버튼 생성
+        languages.forEach((language) => {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.classList.add(
+                "github-filter-button"
             );
 
-            cards.forEach((card) => {
+            button.textContent = language;
 
-                githubRepos.appendChild(card);
+            const isActive =
+                selectedLanguage === language;
+
+            button.classList.toggle(
+                "active",
+                isActive
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isActive)
+            );
+
+            // 필터 버튼 클릭 이벤트
+            button.addEventListener("click", () => {
+
+                selectedLanguage = language;
+
+                renderGithub();
+
+                // 다시 생성된 버튼으로 포커스 복원
+                const activeButton =
+                    githubFilters.querySelector(
+                        ".active"
+                    );
+
+                activeButton?.focus();
 
             });
 
+            githubFilters.appendChild(button);
+
+        });
+
+        // 필터 영역 표시
+        githubFilters.hidden = false;
+        githubFilterCount.hidden = false;
+
+        // 선택한 언어의 프로젝트만 추출
+        const filteredRepos = repos.filter((repo) => {
+
+            return selectedLanguage === "전체"
+                || getRepoLanguage(repo)
+                    === selectedLanguage;
+
+        });
+
+        // 필터링된 프로젝트 개수 표시
+        githubFilterCount.textContent =
+            `${filteredRepos.length}개 / 전체 ${repos.length}개 프로젝트`;
+
+        // 기존 카드 제거
+        githubRepos.textContent = "";
+
+        // 필터링 결과가 없는 경우
+        if (filteredRepos.length === 0) {
+
+            githubRepos.textContent =
+                "해당 언어의 프로젝트가 없습니다.";
+
+            return;
+
         }
+
+        // 필터링된 데이터를 카드로 변환
+        const cards = filteredRepos.map(
+            (repo) => createRepoCard(repo)
+        );
+
+        // 프로젝트 카드 화면에 표시
+        cards.forEach((card) => {
+
+            githubRepos.appendChild(card);
+
+        });
+
+    }
+
 
     };
 

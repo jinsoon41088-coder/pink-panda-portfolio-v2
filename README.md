@@ -343,3 +343,172 @@ React와 새로운 웹 개발 기술을 공부하겠습니다.
 작성자: 배진순 (Pink Panda)
 
 작성일: 2026년 12월 15일
+
+
+---
+
+## 🎁 보너스 과제 1 — 프로젝트 언어별 필터링
+
+### 1. 구현 목적
+
+기존 Pink Panda Portfolio V2의 필수 기능을 유지하면서
+GitHub 프로젝트를 프로그래밍 언어별로 선택하여
+확인할 수 있는 필터링 기능을 추가하였습니다.
+
+### 2. 구현 기능
+
+- GitHub 저장소의 주요 프로그래밍 언어 자동 추출
+- Set을 활용한 중복 언어 제거
+- 언어별 필터 버튼 동적 생성
+- array.filter()를 활용한 프로젝트 필터링
+- 선택한 언어의 프로젝트 개수 표시
+- 전체 프로젝트 목록 복원
+- active 클래스를 활용한 선택 버튼 표시
+- aria-pressed를 활용한 접근성 개선
+- 다크 모드 필터 디자인 지원
+- API 로딩, 에러, 빈 상태에서 필터 영역 숨김
+- 기존 GitHub API 데이터 재사용
+
+### 3. 사용 기술
+
+| 기술 | 사용 목적 |
+| --- | --- |
+| HTML | 필터 버튼 영역 구성 |
+| CSS | 필터 버튼 및 반응형 디자인 |
+| JavaScript | 필터링 기능 구현 |
+| Set | 중복 언어 제거 |
+| filter() | 선택한 언어의 프로젝트 추출 |
+| map() | 프로젝트 카드 생성 |
+| forEach() | 버튼 및 카드 화면 표시 |
+| addEventListener() | 버튼 클릭 이벤트 처리 |
+| classList.toggle() | 선택 상태 변경 |
+
+### 4. 상태 관리 흐름
+
+사용자 버튼 클릭
+→ selectedLanguage 상태 변경
+→ array.filter() 실행
+→ 프로젝트 카드 렌더링
+→ 화면 업데이트
+
+### 5. 오류 해결 및 기능 개선
+
+#### 다크 모드 오류
+
+- 발생 오류: Cannot set properties of null
+- 발생 원인: 다크 모드 버튼과 아이콘 HTML 요소 누락
+- 해결 방법: theme-toggle 및 theme-icon 요소 추가
+- 해결 결과: 다크 모드 및 라이트 모드 정상 전환
+
+#### 파비콘 오류
+
+- 발생 오류: favicon.ico 404 Not Found
+- 해결 방법: images/profile.svg를 파비콘으로 연결
+- 해결 결과: 파비콘 관련 오류 해결
+
+### 6. 기능 확인 결과
+
+- 언어별 필터링 정상 작동
+- 전체 프로젝트 복원 정상
+- GitHub 저장소 6개 연결 성공
+- 다크 모드 전환 정상
+- 새로고침 후 테마 유지 정상
+- 햄버거 메뉴 정상
+- IntersectionObserver 적용 요소 14개
+- IntersectionObserver threshold: 0.2
+- JavaScript Console 빨간색 오류 0개
+
+### 7. 학습 소감
+
+이번 보너스 과제를 통해 JavaScript의 배열 메서드와
+상태 관리 방법을 더욱 깊이 이해할 수 있었습니다.
+
+특히 filter()를 활용하여 필요한 데이터만 선택하고,
+사용자의 이벤트에 따라 화면을 변경하는 과정을
+직접 구현할 수 있었습니다.
+
+또한 브라우저 개발자 도구를 활용하여
+오류의 원인을 분석하고 해결하는 경험을 쌓았습니다.
+
+앞으로도 기존 기능을 유지하면서 새로운 기능을
+추가하는 개발 방법을 꾸준히 학습하겠습니다.
+
+---
+
+작성자: 배진순 (Pink Panda)
+
+작성일: 2026년 12월 15일
+
+---
+
+## 🐼 프로젝트 카드 연결 및 보너스 기능 최종 보완
+
+### 1. 프로젝트 카드 연결
+
+실제 GitHub 공개 저장소를 기준으로
+프로젝트 소개 카드 6개를 연결했습니다.
+
+| 프로젝트 | GitHub 저장소 |
+|---|---|
+| 파이썬 퀴즈 프로그램 | pink-panda-python-git |
+| 개발자 작업실 | pink-panda-dev-workspace |
+| Mini NPU | pink-panda-mini-npu |
+| Pink Panda Portfolio V2 | pink-panda-portfolio-v2 |
+| Pink Panda Portfolio V1 | pink-panda-portfolio |
+| Mini NPU Guide | pink-panda-mini-npu-guide |
+
+### 2. 추가 구현 기능
+
+- 프로젝트 언어별 필터링
+- array.filter() 활용
+- 선택한 언어에 따른 프로젝트 목록 변경
+- 필터링 결과에 따른 프로젝트 개수 표시
+- 전체 프로젝트 목록 복원
+- 프로젝트 카드 GitHub 링크 연결
+- 다크 모드 버튼 복구
+- 파비콘 연결
+
+### 3. 기능 테스트 결과
+
+- 프로젝트 카드 6개 연결: 통과
+- 언어별 필터링: 통과
+- 전체 목록 복원: 통과
+- 모바일 화면: 통과
+- 다크 모드 및 설정 유지: 통과
+- 햄버거 메뉴: 통과
+- Console 빨간색 오류: 0개
+
+### 4. 보너스 기능 스크린샷
+
+#### 전체 프로젝트
+
+![전체 프로젝트](screenshots/projects-all.png)
+
+#### Python 언어 필터링
+
+![Python 필터링](screenshots/filter-python.png)
+
+#### HTML 언어 필터링
+
+![HTML 필터링](screenshots/filter-html.png)
+
+#### 다크 모드 필터링
+
+![다크 모드 필터링](screenshots/filter-dark.png)
+
+#### 모바일 필터링
+
+![모바일 필터링](screenshots/filter-mobile.png)
+
+### 5. 학습 결과
+
+사용자 이벤트에 따라 상태를 변경하고,
+filter()와 map()을 활용하여 화면을
+다시 렌더링하는 방법을 학습했습니다.
+
+- 로컬 기능 테스트: 완료
+- GitHub Pages 재배포: 확인 예정
+
+작성자: 배진순 (Pink Panda)
+
+작성일: 2026년 12월 15일

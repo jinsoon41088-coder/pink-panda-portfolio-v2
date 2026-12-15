@@ -394,3 +394,140 @@ https://jinsoon41088-coder.github.io/pink-panda-portfolio-v2/
 ---
 
 작성자: 배진순 (Pink Panda)
+
+---
+
+## 🐼 104단계 보너스 기능 구현 및 최종 보완 결과
+
+### 1. 보완 목적
+
+기존 포트폴리오 웹사이트의 사용자 편의성을 향상하고,
+실제 GitHub 저장소와 프로젝트 소개 영역의 연결을 강화했습니다.
+
+### 2. 추가 구현 기능
+
+| 번호 | 구현 기능 | 결과 |
+|---|---|---|
+| 1 | GitHub 프로젝트 언어별 필터링 | 완료 |
+| 2 | 전체 프로젝트 목록 복원 | 완료 |
+| 3 | 필터링 결과 개수 표시 | 완료 |
+| 4 | 프로젝트 카드 6개 GitHub 링크 연결 | 완료 |
+| 5 | 다크 모드 버튼 복구 | 완료 |
+| 6 | 다크 모드 설정 유지 | 완료 |
+| 7 | 파비콘 연결 | 완료 |
+| 8 | 모바일 필터링 화면 확인 | 완료 |
+| 9 | README 문서 보완 | 완료 |
+| 10 | 보너스 기능 스크린샷 저장 | 완료 |
+
+### 3. 프로젝트 연결 현황
+
+| 프로젝트 | GitHub 저장소 |
+|---|---|
+| 파이썬 퀴즈 프로그램 | pink-panda-python-git |
+| 개발자 작업실 | pink-panda-dev-workspace |
+| Mini NPU | pink-panda-mini-npu |
+| Pink Panda Portfolio V2 | pink-panda-portfolio-v2 |
+| Pink Panda Portfolio V1 | pink-panda-portfolio |
+| Mini NPU Guide | pink-panda-mini-npu-guide |
+
+### 4. 언어별 필터링 결과
+
+| 필터 | 표시된 프로젝트 개수 |
+|---|---:|
+| 전체 | 6개 |
+| CSS | 1개 |
+| JavaScript | 1개 |
+| HTML | 2개 |
+| Python | 2개 |
+
+※ 테스트 당시 GitHub 공개 저장소를 기준으로 작성했습니다.
+저장소 추가 및 변경에 따라 개수는 달라질 수 있습니다.
+
+### 5. 활용한 JavaScript 기술
+
+- Array.filter()를 활용한 프로젝트 필터링
+- Array.map()을 활용한 프로젝트 카드 생성
+- 사용자 클릭 이벤트 처리
+- DOM 요소 동적 변경
+- 상태 변경에 따른 화면 재렌더링
+- GitHub REST API 데이터 활용
+- localStorage를 활용한 테마 설정 유지
+
+### 6. 기능 테스트 결과
+
+- [x] 전체 프로젝트 목록 표시
+- [x] 언어별 프로젝트 필터링
+- [x] 프로젝트 개수 표시
+- [x] 전체 프로젝트 목록 복원
+- [x] 프로젝트 카드 6개 GitHub 연결
+- [x] 다크 모드 전환
+- [x] 다크 모드 설정 유지
+- [x] 모바일 반응형 화면
+- [x] 햄버거 메뉴 작동
+- [x] Console 빨간색 오류 0개
+- [x] README 이미지 정상 표시
+
+### 7. 보너스 기능 스크린샷
+
+#### 전체 프로젝트 화면
+
+![전체 프로젝트](screenshots/projects-all.png)
+
+#### Python 필터링 화면
+
+![Python 필터링](screenshots/filter-python.png)
+
+#### HTML 필터링 화면
+
+![HTML 필터링](screenshots/filter-html.png)
+
+#### 다크 모드 필터링 화면
+
+![다크 모드 필터링](screenshots/filter-dark.png)
+
+#### 모바일 필터링 화면
+
+![모바일 필터링](screenshots/filter-mobile.png)
+
+### 8. 학습 성과 및 소감
+
+HTML, CSS, JavaScript를 활용하여 나만의 포트폴리오
+웹사이트를 제작하고 다양한 기능을 구현했습니다.
+
+GitHub API를 활용하여 실제 프로젝트 정보를 불러오고,
+언어별로 필터링하는 기능을 추가했습니다.
+
+오류가 발생했을 때 개발자 도구를 활용하여 원인을
+찾고 해결하는 방법도 학습했습니다.
+
+처음에는 어렵게 느껴졌지만 하나씩 문제를 해결하면서
+웹 개발에 대한 자신감을 얻을 수 있었습니다.
+
+앞으로도 꾸준히 공부하며 Pink Panda Portfolio를
+발전시켜 나가겠습니다.
+
+### 9. 프로젝트 주소
+
+- GitHub 저장소:
+  https://github.com/jinsoon41088-coder/pink-panda-portfolio-v2
+
+- GitHub Pages:
+  https://jinsoon41088-coder.github.io/pink-panda-portfolio-v2/
+
+### 10. 최종 진행 상태
+
+- 필수 미션 구현: 완료
+- 보너스 언어별 필터링 구현: 완료
+- 프로젝트 카드 연결: 완료
+- 로컬 기능 테스트: 완료
+- 스크린샷 8개 준비: 완료
+- README 문서 보완: 완료
+- FINAL_REPORT 문서 보완: 완료
+- 보너스 기능 Git 커밋: 진행 예정
+- GitHub 업로드: 진행 예정
+- GitHub Pages 최종 재배포: 확인 예정
+
+---
+
+작성자: 배진순 (Pink Panda)
+작성일: 2026년 12월 15일
