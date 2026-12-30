@@ -161,7 +161,13 @@ const loadTheme = () => {
 
         const savedTheme = localStorage.getItem(THEME_KEY);
 
-        return savedTheme === "dark" ? "dark" : "light";
+        if (savedTheme === "dark" || savedTheme === "light") {
+            return savedTheme;
+        }
+
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
 
     } catch (error) {
 
@@ -1302,3 +1308,26 @@ function escapePortfolioHTML(value) {
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&#39;");
 }
+
+// Hero 제목 타이핑 효과
+document.addEventListener("DOMContentLoaded", () => {
+    const typingTitle = document.querySelector("#typing-title");
+
+    if (!typingTitle) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const originalText = typingTitle.textContent;
+    let typingIndex = 0;
+
+    typingTitle.textContent = "";
+
+    const typingTimer = setInterval(() => {
+        typingTitle.textContent += originalText.charAt(typingIndex);
+        typingIndex++;
+
+        if (typingIndex >= originalText.length) {
+            clearInterval(typingTimer);
+        }
+    }, 120);
+});
