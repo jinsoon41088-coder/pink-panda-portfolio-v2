@@ -559,7 +559,7 @@ console.log("🐼 테마 전환 기능 연결 성공!");
 
     };
 
-
+    let isSubmitting = false;
     // 전송 버튼 상태 확인
     const updateSubmitButton = () => {
 
@@ -568,7 +568,7 @@ console.log("🐼 테마 전환 기능 연결 성공!");
                 validate(input.value.trim())
         );
 
-        submitButton.disabled = !allValid;
+        submitButton.disabled = !allValid || isSubmitting;
 
         return allValid;
 
@@ -620,11 +620,13 @@ console.log("🐼 테마 전환 기능 연결 성공!");
     // 전송 버튼 클릭 및 제출 처리
     contactForm.addEventListener(
         "submit",
-        (event) => {
+        async (event) => {
 
             // 실제 메시지 전송 방지
             event.preventDefault();
-
+            if (isSubmitting) {
+                return;
+            }
 
             // 모든 입력란 검증
             const results = fields.map(
@@ -651,12 +653,40 @@ console.log("🐼 테마 전환 기능 연결 성공!");
             }
 
 
-            // 성공 메시지 표시
-            formStatus.textContent =
-                "🐼 입력값 검증에 성공했습니다! " +
-                "학습용 양식으로 실제 메시지는 전송되지 않습니다.";
+            // Formspree 실제 메시지 전송
+            isSubmitting = true;
+            updateSubmitButton();
+            formStatus.classList.remove("success");
+            formStatus.textContent = "메시지를 전송하고 있습니다...";
 
-            formStatus.classList.add("success");
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: {
+                        Accept: "application/json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("메시지 전송 실패");
+                }
+
+                formStatus.textContent =
+                    "🐼 메시지가 성공적으로 전송되었습니다!";
+
+                formStatus.classList.add("success");
+
+            } catch (error) {
+                formStatus.textContent =
+                    "메시지 전송에 실패했습니다. 다시 시도해 주세요.";
+
+                console.error(error);
+                return;
+            } finally {
+                isSubmitting = false;
+                updateSubmitButton();
+            }
 
 
             // 입력 양식 초기화
